@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Smart Truck Route Intelligence</title>
+<link rel="stylesheet" href="css/style.css" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+
+<div class="hero">
+  <img class="hero-img" src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?auto=format&fit=crop&w=1600&q=80" alt="Truck driving on a highway" />
+  <div class="hero-overlay">
+    <div class="hero-text">
+      <span class="eyebrow">SIH Internal Hackathon &middot; Working MVP</span>
+      <h1>Smart Truck Route Intelligence</h1>
+      <p>Search any pickup and destination, describe the truck and cargo, and get the safest, best-scoring route &mdash; on real roads.</p>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="card">
+    <h2>Trip details</h2>
+
+    <label for="start">Pickup location</label>
+    <div class="location-field">
+      <input type="text" id="start" placeholder="Search any city, town or address" autocomplete="off" />
+      <ul class="suggestions" id="startList"></ul>
+    </div>
+    <div class="field-error" id="startError"></div>
+
+    <label for="destination">Destination</label>
+    <div class="location-field">
+      <input type="text" id="destination" placeholder="Search any city, town or address" autocomplete="off" />
+      <ul class="suggestions" id="destinationList"></ul>
+    </div>
+    <div class="field-error" id="destinationError"></div>
+
+    <label for="truckType">Truck type</label>
+    <select id="truckType"></select>
+
+    <label for="material">Material / cargo type</label>
+    <select id="material"></select>
+
+    <label for="weight_t">Cargo weight (tonnes)</label>
+    <input type="number" id="weight_t" value="25" step="0.1" />
+
+    <label for="height_m">Truck height (m)</label>
+    <input type="number" id="height_m" value="4.0" step="0.1" />
+
+    <label for="length_m">Truck length (m)</label>
+    <input type="number" id="length_m" value="16.0" step="0.1" />
+
+    <label for="cargoValue">Cargo value (&#8377;)</label>
+    <input type="number" id="cargoValue" value="1000000" step="1000" />
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="heavyRain" />
+      <label for="heavyRain">Heavy rain</label>
+    </div>
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="emergency" />
+      <label for="emergency">Truck breakdown / emergency</label>
+    </div>
+
+    <button id="runBtn">Find best truck route</button>
+  </section>
+
+  <section>
+    <div class="card" id="result">
+      <p>Fill in the pickup, destination, truck and cargo details, then click <strong>Find best truck route</strong> to see the recommendation.</p>
+    </div>
+
+    <div class="card" id="mapCard">
+      <h2>Route map</h2>
+      <div id="map"></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  Prototype/MVP &mdash; route geometry comes from live road routing (OSRM); the 5 route types are scored variants for the demo, not 5 separate real roads.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/data.js"></script>
+<script src="js/logic.js"></script>
+<script src="js/geocode.js"></script>
+<script src="js/routing.js"></script>
+<script src="js/map.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
